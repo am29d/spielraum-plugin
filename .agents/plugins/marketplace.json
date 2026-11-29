@@ -1,0 +1,20 @@
+{
+  "name": "am29d-plugins",
+  "interface": {
+    "displayName": "Spielraum"
+  },
+  "plugins": [
+    {
+      "name": "spielraum-chatgpt",
+      "source": {
+        "source": "local",
+        "path": "./plugins/spielraum-chatgpt"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
