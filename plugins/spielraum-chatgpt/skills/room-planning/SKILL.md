@@ -59,7 +59,7 @@ u/v center coordinates in metres. Choose start/end/proportional anchoring
 deliberately. Mounted world position and orientation follow the surface; use
 the attachment tool to reanchor or detach, rather than patching x/z/elevation.
 Validate complete extents and openings. Spatial fit does not establish mounting
-hardware, load capacity or real-world wall construction. Roof slopes and
+hardware, load capacity or real-world wall construction. Dormers and
 diagonal/curved wall geometry remain unsupported; record the missing evidence.
 
 ## Furniture through chat and voice
@@ -315,8 +315,8 @@ as measured.
 - `stairs` defines straight flights with bounds, rise, steps and direction.
   Rise includes the floor slab; ask for stair location and floor-to-floor height.
   Set `receivingFloorId` to the stable ID of the floor reached when known.
-  The receiving floor needs an explicit rectangular `floorOpenings` entry.
-  Each level is viewed separately; this is not a stacked whole-building view.
+  Cover the flight footprint with matching `floorOpenings` on the receiving
+  floor. Its 2D and 3D views then show the same treads descending from the landing.
 
 Use the supplied plans and description. Ask for missing dimensions/positions.
 Create the known parts progressively instead of rejecting a whole home because
@@ -335,8 +335,7 @@ after a user edits them directly.
 The viewer reuses PropertyFloor/PlanWall, shared masonry/opening/stair builders,
 PlannerScene, PlayCanvas, PlanDrawing and existing view controls. Current creation
 supports rectangular and orthogonal polygon footprints with axis-aligned walls. Diagonal or curved boundaries,
-sloped roofs, curved/spiral stairs and image-generation tools
-are not exposed yet. A DG can be a named floor; do not claim a sloped roof.
+curved/spiral stairs and image-generation tools are not exposed. To model a measured sloped ceiling, supply floor.roof at creation or preview and commit a set-roof command on an unlocked existing floor. ceilingHeight is the highest finished interior height. ridgeAxis runs along the ridge; ridgeOffset is the perpendicular interior distance from west (z ridge) or north (x ridge), in metres. startHeight and endHeight are the knee heights on those respective and opposite sides. A ridge on the boundary gives a single pitch. Pass roof:null to set-roof to restore a flat ceiling. Check openings and the full rotated furniture footprint when furnishing. Use flatWidth for a horizontal ceiling around the ridge. For a flat-topped dormer, give its eave side, start/end along the ridge and finished height; put its upright glazing on the exterior wall. Model inclined roof windows in roof.skylights with a name and west/east/north/south floor projections on one pitch.
 
 The active home is stored locally and shared by MCP processes. Tests and
 previews can use `SPIELRAUM_DATA_DIR` for an isolated workspace. Existing saved
