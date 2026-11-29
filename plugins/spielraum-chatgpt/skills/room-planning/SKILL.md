@@ -72,6 +72,7 @@ click anything: show true can focus an item/room/floor; mode plan/model selects
 2D/3D without a canvas action.
 
 apply_furniture_changes accepts atomic add, update, model-patch, duplicate and remove batches.
+For a clear request to edit or replace existing furniture, apply the change in the same turn. For an artwork swap, use get_furniture_model to identify the image-panel partId, send an artwork operation with the existing item id, and pass the user’s attached PNG or JPEG in the image file parameter. The existing frame and placement stay the same.
 Rooms start locked. Before adding or editing, include a room-lock operation with
 floorId, roomId and locked false for each affected room. Moves require both source
 and destination unlocked. These choices are saved and shared with the manual UI.
@@ -184,6 +185,7 @@ before editing. Support spoken review, cancellation and undo. Host voice
 availability/transcription and image interpretation require separate real tests.
 
 Use `spielraum.undo` / `spielraum.redo` for the latest/next shared workspace edit.
+For the latest furniture batch that also changed a room lock, use `spielraum.undo` to restore the furniture and locks together.
 Read history first and describe its action label when another view/chat may have
 edited. Pass history.workspaceId and history.revision as expectedRevision, plus a
 new operationId reused exactly on retries. The last 50 logical edits include
@@ -193,8 +195,8 @@ clears redo. Workspace restoration may reverse locked-room edits. Migration star
 history at the existing home; earlier full edits are unavailable. Typed/voice
 requests use these same tools. Camera and selection do not create history steps.
 
-The compatible undo_furniture_change reverses targetOperationId with a new operationId/current
-revision. It preserves unrelated edits, but refuses to overwrite an affected
+The compatible undo_furniture_change reverses the furniture in targetOperationId with a new operationId/current
+revision. It leaves room locks and unrelated edits in place, and refuses to overwrite an affected
 item changed afterwards or change locked rooms. Its latest 100 furniture request
 records survive restart; it is separate from workspace history. Creation and
 set_floor accept optional operationId for durable exact retries. Use a fresh ID
@@ -371,6 +373,8 @@ unverified. Compare the saved 2D boundary, partitions and openings to the source
 before calling the reconstruction complete and disclose remaining uncertainty.
 
 ## Detailed furniture of any kind
+
+When building or repairing visible geometry, follow the [surface modeling rules](surface-modeling.md) for rims, patterns, joints and contacts.
 
 Add/update `model: { format: "threejson", descriptor: { ... } }` on an item.
 Use kind `custom` for arbitrary objects; the model owns visible geometry.
