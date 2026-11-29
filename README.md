@@ -5,47 +5,30 @@ an interactive 2D and 3D planner. This repository distributes the installable
 desktop beta. You need a local Codex session in a supported desktop app and an
 invited Spielraum account.
 
-## Install
+## Quick install on macOS or Windows
 
-Run the installer for your platform from a checkout of this repository.
+Paste this into a **local Codex chat** in your desktop app:
 
-- macOS — `bash install-spielraum.sh`
-- Windows — `powershell.exe -NoProfile -File .\install-spielraum.ps1`
+```text
+Install or update Spielraum on this computer. Use your local shell to get the
+installer from https://github.com/am29d/spielraum-plugin (main) in a temporary
+folder. If the am29d-plugins marketplace is registered from am29d/chatgpt-plugins,
+remove that old registration first.
 
-The installers register the marketplace, install Spielraum and verify the
-installed version. You can also use the Codex CLI directly.
-
-```sh
-codex plugin marketplace add https://github.com/am29d/spielraum-plugin.git --ref main
-codex plugin add spielraum-chatgpt@am29d-plugins
+On macOS, run install-spielraum.sh with Bash. On Windows, run install-spielraum.ps1
+with Windows PowerShell. Let the installer register the marketplace and install
+the plugin. Tell me which version it confirms is installed and enabled, or what
+failed.
 ```
 
-Start a new local Codex chat, ask to open Spielraum and sign in with your
-invited account. See the [plugin guide](plugins/spielraum-chatgpt/README.md)
-for runtime requirements, account setup and where saved homes are stored.
+After Codex confirms installation, start a new local chat and ask **“Open
+Spielraum.”** Choose **Sign in** and continue in your browser with your invited
+account. If you used Spielraum before, sign in with the same account to open
+your saved home on this computer.
 
-## Switch from the previous repository
-
-If you installed from `am29d/chatgpt-plugins`, remove that marketplace
-registration once before running the installation above.
-
-```sh
-codex plugin marketplace remove am29d-plugins
-```
-
-The marketplace and plugin IDs are the same. Use the same Spielraum account
-to open your existing home from its local data directory.
-
-## Update
-
-Run the platform installer again, or use the CLI.
-
-```sh
-codex plugin marketplace upgrade am29d-plugins
-codex plugin add spielraum-chatgpt@am29d-plugins
-```
-
-Restart the desktop app and open a new chat to load the updated package.
+To update later, paste the same prompt again, then restart the desktop app and
+open a new chat. See the [plugin guide](plugins/spielraum-chatgpt/README.md) for
+runtime requirements and saved home locations.
 
 ## Releases
 
