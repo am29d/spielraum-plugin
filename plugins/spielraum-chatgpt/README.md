@@ -1,7 +1,7 @@
 # Spielraum desktop beta
 
 Model and furnish a home through chat, then explore it in an interactive 2D/3D
-planner. Each signed-in account keeps its own saved home on this computer.
+planner. Each signed-in account can save multiple homes on this computer.
 
 ## Requirements and setup
 
@@ -24,10 +24,13 @@ inspectable.
 
 ## Saved homes and updates
 
-The home, undo history and preferences are stored in
+Homes, their undo histories, and account preferences are stored in
 `~/.local/share/spielraum/profiles/<account-hash>/workspace.sqlite`, outside the plugin installation.
 Updates replace the plugin files while preserving that directory. Multiple chats
-and local plugin processes share the currently signed-in account's home.
+and local plugin processes share the selected home for the signed-in account.
+
+Open the Floor menu and go back to **Saved homes** to switch homes or choose **Create new home**. In the Planner’s **Search**, use **Export layout** to share an unfurnished `.spielraum.json` floor plan or **Import layout** to preview and save one as a separate home. The file contains floor geometry and finishes. A verified pre-upgrade SQLite backup sits alongside an existing database when its saved-home collection is first initialized.
+
 **Sign out** clears the local session and preserves homes; credential deletion is
 best effort if the OS credential store fails. Account switching
 opens a separate profile. This does not encrypt homes or protect them from the

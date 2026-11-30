@@ -27,7 +27,13 @@ contains `building` (or null), its ID/revision and the complete plan for every f
 It also contains `history`: persistent workspaceId/revision, undo/redo counts and
 next-action labels, including while the home is empty.
 
-Use `spielraum.create_apartment` for a single floor or
+When the Saved homes starter asks to plan a new home, first invite the user to
+describe it in their own words. Ask for missing details as needed. When there is
+enough information and another home is open, call `spielraum.create_saved_home`
+with the described plan, the current history.workspaceId and revision, and a fresh
+home UUID. Reuse those arguments on retry. The Planner opens the new home.
+
+In an empty workspace, use `spielraum.create_apartment` for a single floor or
 `spielraum.create_building` for named levels, such as Keller, EG, OG and DG.
 Up to eight floors are supported, each with its own dimensions and layout.
 An identical retry is safe; a different creation never overwrites an open home.
