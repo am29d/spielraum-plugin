@@ -1,8 +1,5 @@
 {
   "name": "am29d-plugins",
-  "interface": {
-    "displayName": "Spielraum"
-  },
   "plugins": [
     {
       "name": "spielraum-chatgpt",
@@ -16,5 +13,8 @@
       },
       "category": "Productivity"
     }
-  ]
+  ],
+  "interface": {
+    "displayName": "Spielraum"
+  }
 }

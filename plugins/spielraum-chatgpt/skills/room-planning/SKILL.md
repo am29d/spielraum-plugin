@@ -68,6 +68,12 @@ Validate complete extents and openings. Spatial fit does not establish mounting
 hardware, load capacity or real-world wall construction. Dormers and
 diagonal/curved wall geometry remain unsupported; record the missing evidence.
 
+## Room designs
+
+For a named alternative, read the room’s active design from `building.roomDesigns` (defaults to `current`). Use `spielraum.change_room_design` with its floor and room IDs, the building revision and a fresh operation ID. Create with `start: empty` for an unfurnished room or `start: copy` for a furnished snapshot. Switch to the requested version before editing it. The entire apartment displays one active design per room.
+
+Use `reuse` with a saved version ID and item ID to bring back one piece at its recorded placement. Place saved shop finds through the personal Library and model a bespoke piece through the existing custom-furniture workflow. Furniture, room paint and room flooring belong to the open design. Structural edits and floor-wide defaults affect the shared home. Each room supports ten designs including Current setup.
+
 ## Furniture through chat and voice
 
 Use get_furniture to inspect items and dimensions. Resolve “it”, “the cabinet
@@ -78,7 +84,7 @@ click anything: show true can focus an item/room/floor; mode plan/model selects
 2D/3D without a canvas action.
 
 apply_furniture_changes accepts atomic add, update, model-patch, duplicate and remove batches.
-For a clear request to edit or replace existing furniture, apply the change in the same turn. For an artwork swap, use get_furniture_model to identify the image-panel partId, send an artwork operation with the existing item id, and pass the user’s attached PNG or JPEG in the image file parameter. The existing frame and placement stay the same.
+For a clear request to edit or replace existing furniture, apply the change in the same turn. For an artwork swap, use get_furniture_model to identify the image-panel partId, then call replace_artwork with an artwork operation for the existing item id and the user’s attached PNG or JPEG in the image file parameter. Include any required room unlock in that batch. The existing frame and placement stay the same.
 Rooms start locked. Before adding or editing, include a room-lock operation with
 floorId, roomId and locked false for each affected room. Moves require both source
 and destination unlocked. These choices are saved and shared with the manual UI.
