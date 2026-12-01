@@ -1,6 +1,6 @@
 ---
 name: room-planning
-description: Model and furnish apartments and multi-floor houses through chat or voice, including dimension edits and editable furniture reconstructed from uploaded photos, using Spielraum's 2D/3D planner.
+description: Model and furnish apartments and multi-floor houses through chat or voice, including dimension edits and editable furniture reconstructed from apartment photos and webshop references, using Spielraum's 2D/3D planner.
 ---
 
 # Model a home with Spielraum
@@ -93,8 +93,7 @@ is degrees, x/z is the floor-space center and baseY is mounting elevation.
 
 Families: sofa, corner-sofa, armchair, chair, table, round-table, desk, bed,
 wardrobe, cabinet, shelf, lamp, rug and custom. Without a detailed model these use
-editable approximations. For detailed descriptions, product references and photo
-reconstruction, add a generic ThreeJSON model as described below. Do not claim an
+editable approximations. For an ordinary upholstered chair use `kind: "chair", material: "fabric"` to get a gently crowned seat and padded back on a supporting frame. When a similar construction could save work, search `list_catalog_blueprints` once by family and inspect the strongest plausible match. Use the identified saved item directly, or check `list_library_items` for one the user refers to. For a matching sofa, place the blueprint or saved item and update its copy in the same batch. A color-only request for an identified item needs just the color edit. For a distinctive shape or a reviewed import, start from the editable copy when it fits. See the [template workflow](surface-modeling.md#start-from-an-existing-piece). Do not claim an
 exact product mesh or illumination simulation for a lamp.
 
 For a furnishing proposal, identify the occupants, intended uses and required
@@ -216,7 +215,7 @@ variant's page, a direct image URL or the uploaded image using the host's
 available tools. If the source is inaccessible, ask for a screenshot. Clarify
 ambiguous variants and ask for overall measurements where size matters.
 
-Use prepare_library_item with one editable ThreeJSON model and width, depth and
+Follow the [reference-to-model workflow](surface-modeling.md#reconstruct-furniture-from-a-reference) before preparing the draft. Use prepare_library_item with one editable ThreeJSON model and width, depth and
 height in meters. For each dimension, use listing for published dimensions of
 that variant, user for user-supplied measurements, or estimated. Keep the source
 link or a short upload note. Identify the approximation and review uncertain
@@ -234,7 +233,7 @@ provisional when discussing real-world fit.
 
 ## Uploaded furniture photos
 
-Visually inventory the actual attachments first: visible objects, count, shape,
+For primary or personally important pieces follow the [reference-to-model workflow](surface-modeling.md#reconstruct-furniture-from-a-reference) and supply the resulting model on its candidate. Visually inventory the actual attachments first: visible objects, count, shape,
 color/material and placement relationships. Preserve visible furnishings and
 details. Do not add imagined pieces or invent brands, hidden geometry or exact
 scale. Product photos need destinations; room photos need room identity and
@@ -323,6 +322,27 @@ as measured.
   Set `receivingFloorId` to the stable ID of the floor reached when known.
   Cover the flight footprint with matching `floorOpenings` on the receiving
   floor. Its 2D and 3D views then show the same treads descending from the landing.
+  Choose `construction: "closed-riser"` for closed steps over a sloping underside
+  (the default for existing and new flights), `"open-riser"` for treads on two
+  side stringers, or `"solid"` for steps filled to the departure floor. The
+  support dimensions are modeling assumptions. Keep the floor beneath usable
+  stairs. On an intermediate storey, retain its opening for the incoming flight.
+  To model a flight guard, set `railing: { side: "both", height: 1.0, heightBasis: "assumed" }`
+  on the stair. Left and right are relative to someone walking upstairs. Use
+  the specified side and height above the tread nosings. Omit railing when
+  unknown, and use null when the user confirms its absence or requests removal.
+  For a level guard around a stairwell, edit `floorOpenings[].guards` on the
+  floor containing the opening. For example, `[{"edge":"east","height":1,"heightBasis":"assumed"}]`
+  guards its east edge from north to south. Use optional absolute `start` and
+  `end` coordinates for partial runs (x on north/south edges, z on west/east).
+  Place each run on solid slab beside the void. Keep approaches to both the
+  arriving and departing flights clear and account for existing walls.
+  The modeled guard dimensions describe
+  geometry and do not establish structural or regulatory compliance.
+  For an existing flight, read its departure floor and change the construction or railing
+  with `set_floor`, preserving all other floor fields. Inspect both ends with
+  `inspect_floor_plan`. If a well cuts across an approach, confirm landing
+  dimensions or side access before moving a flight or changing the slab.
 
 Use the supplied plans and description. Ask for missing dimensions/positions.
 Create the known parts progressively instead of rejecting a whole home because
@@ -379,7 +399,7 @@ before calling the reconstruction complete and disclose remaining uncertainty.
 
 ## Detailed furniture of any kind
 
-When building or repairing visible geometry, follow the [surface modeling rules](surface-modeling.md) for rims, patterns, joints and contacts.
+Use the [room-view quality bar](surface-modeling.md#the-room-view-quality-bar) for ordinary requests. For a photo, product link or visually detailed brief, follow the [reference-to-model workflow](surface-modeling.md#reconstruct-furniture-from-a-reference). Preview the main pieces before the usual placement, import or library action. A request for a quick measured blockout can use the family approximation.
 
 Add/update `model: { format: "threejson", descriptor: { ... } }` on an item.
 Use kind `custom` for arbitrary objects; the model owns visible geometry.
@@ -388,7 +408,7 @@ A root descriptor has `threeJsonId` and `objType`. Groups use `subScene`, not
 Use local meters, X width, Y up, Z depth, and radians for descriptor rotations.
 The item's floor position/rotation remain separate; item rotation uses degrees.
 
-General geometry: box, cylinder, sphere, cone, plane, torus, bufferMesh,
+General geometry: box, roundedBox, cylinder, sphere, cone, plane, torus, bufferMesh,
 editableMesh with topology/Catmull-Clark modifiers, sweepMesh and latheMesh.
 Groups nest these; `holes` subtracts cutter descriptors. Curved stems use a
 profile/path; hollow shades use lathe profiles with inside and outside points.
@@ -403,11 +423,17 @@ gives restrained cloth relief. Set textureRepeat and UV projection for scale.
 No external URLs, lights, events, shaders or downloaded models are accepted.
 get_furniture_model returns all permitted material paths.
 
-Syntax fragment (add all actual supports/details):
-`{"threeJsonId":"piece","objType":"group","subScene":[{"threeJsonId":"top",
-"objType":"box","geometry":{"width":1.2,"height":0.05,"depth":0.6},
-"position":{"x":0,"y":0.72,"z":0},"material":{"type":"standard",
-"color":"#b5966f","roughness":0.8}}]}`.
+Example part for a flat upholstered pad with a soft edge. Adapt the radius, proportions and finish to the reference. Supply its frame and supports as separate named parts when visible.
+
+```json
+{
+  "threeJsonId": "seat-pad",
+  "objType": "roundedBox",
+  "geometry": { "width": 0.52, "height": 0.1, "depth": 0.48, "radius": 0.035 },
+  "position": { "x": 0, "y": 0.41, "z": 0 },
+  "material": { "type": "standard", "color": "#a3947c", "roughness": 0.87 }
+}
+```
 
 Read get_furniture_model itemId before editing; partId reads one part.
 model-patch takes item id, partId and JSON Patch operations relative to that part,

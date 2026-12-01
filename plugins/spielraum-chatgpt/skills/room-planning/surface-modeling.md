@@ -1,9 +1,22 @@
 # Model stable visible surfaces
 
-Give each visible patch of an opaque object one face. Two faces can have different materials and still occupy exactly the same plane. Orbiting then makes the colors switch as the depth buffer resolves the tie.
+## The room-view quality bar
 
-- **Rims and cladding.** Check the top, front and both end elevations. Stop the backing at the underside of the finish. Butt end panels against the adjacent boards. For a bathtub, trace the tiled rim around the opening and give its outside edge one continuous owner.
-- **Patterns and inlays.** Use a material map or divide the surface along the color boundaries. Model concentric bands as annuli and fill the center once. For stripes, cut their outlines out of the backing and fill them with matching patches that share the boundary vertices. This also works for tile and grout.
-- **Cabinet joints.** Set the base and top first. Fit uprights between them, shelves between uprights, and the back within its intended recess. Check front and rear faces wherever a shelf crosses a divider.
-- **Floors and adjacent items.** Keep floor finishes disjoint and cover the slab only once. Preserve intentional support contacts such as feet resting on the floor. Inspect a joint from outside to distinguish a hidden mating face from two exposed faces at the same depth.
-- **Verify the saved result.** Export precision and scaling can flatten a thin detail. Inspect the saved model at its placed dimensions. Check the suspect patch head-on and at a grazing angle, then orbit the local planner around it. If geometry inspection is available, cast rays through the interior of the patch and check for two frontmost opaque hits at the same depth. Sample on both sides of a seam to avoid counting its shared edge.
+Pick the visible feature that would make someone recognize this particular piece from across the room. Give that feature the right profile, depth and relationship to its supports. Preserve the measured envelope and the other large proportions. For a background accessory, its outline, opening and finish usually suffice. Honor a request for a measured blockout.
+
+## Start from an existing piece
+
+Use a specifically identified catalog or saved item directly. For a new reference, search by family once when an existing construction could save work. Inspect the strongest plausible match with `inspect_furniture_template`. If its structure fits, place or adapt it. If the family result offers no plausible match, build from the photo. Search My items when the user refers to a saved piece.
+
+Use `add-blueprint` or `add-library` with the returned ID and revision for placement. Apply requested changes to the new copy in the same batch. For an editable import or a change beyond a template control, request `includeModel: true` on the inspection and preserve the matching parts and IDs. A fabric recolor on a multicolor model changes the named upholstery materials using `model-patch`. Keep the reference's dimension evidence.
+
+## Reconstruct furniture from a reference
+
+1. Choose the correct product variant and the view that best explains its form. Estimate internal proportions against a known measurement. Plan the complete candidate before calling a tool. Allocate parts to the defining feature, visible openings and attachments first. For displayed contents, preserve their placement and characteristic shapes where they can be distinguished at room scale.
+2. Choose the simplest geometry that actually follows the surface. Crisp boards can stay square. A firm pad can use a `roundedBox` with a radius at most half its thickness. A continuous padded surface with an uneven profile needs a shaped mesh. Use a few profile rings or a low-resolution control cage for a changing contour. A hollow turned form needs a profile tracing the outside and returning down the inside. In `bufferMesh.geometry`, use flat numeric `positions` and triangle `indices`. Omit default transforms. Count groups and parts together against the 64-node budget.
+3. Assign the observed base colors and finish to the relevant parts. Leave multicolor models tinted white overall. Use the room renderer for light and shadow. Keep openings deep and supports in contact. Separate adjoining wood, fabric, glass and metal where the photo shows them.
+4. For a prominent custom piece, preview the **completed** model once at its intended dimensions. Align the first view with the source and read the other view for depth and contact. Identify padded parts with `softPartIds`. If the defining feature reads at room scale and the model is valid, use that candidate immediately. If you can point to a visible defect that changes recognition, correct it and check the revision. On validation errors, correct all reported issues together. For repeated errors in one construction, simplify that part using a supported representation. Preserve the usual placement, import or library review.
+
+## Joints and visible surfaces
+
+Give each exposed opaque patch one face. Butt cabinet panels against one another and fit shelves between uprights. For cladding, stop the backing at the underside of the finish. For inlays, split the face along the color boundary or use a material map. Preserve real contacts between separate objects. When diagnosing flicker on a saved model, inspect the suspect patch head-on and at a grazing angle at placed scale. Ray tests for coincident front faces should sample the patch interior on either side of a seam.
