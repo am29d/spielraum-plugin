@@ -70,6 +70,8 @@ diagonal/curved wall geometry remain unsupported; record the missing evidence.
 
 ## Room designs
 
+For a room or property rename, read the current name and IDs from `get_workspace` and use `spielraum.rename_location` against that revision. Use the home target for a house or apartment, or the stable floor and room IDs for a room. Renames can be reversed with workspace Undo and Redo.
+
 For a named alternative, read the room’s active design from `building.roomDesigns` (defaults to `current`). Use `spielraum.change_room_design` with its floor and room IDs, the building revision and a fresh operation ID. Create with `start: empty` for an unfurnished room or `start: copy` for a furnished snapshot. Switch to the requested version before editing it. The entire apartment displays one active design per room.
 
 Use `reuse` with a saved version ID and item ID to bring back one piece at its recorded placement. Place saved shop finds through the personal Library and model a bespoke piece through the existing custom-furniture workflow. Furniture, room paint and room flooring belong to the open design. Structural edits and floor-wide defaults affect the shared home. Each room supports ten designs including Current setup.
