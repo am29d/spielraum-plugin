@@ -74,6 +74,8 @@ For a room or property rename, read the current name and IDs from `get_workspace
 
 For a named alternative, read the room’s active design from `building.roomDesigns` (defaults to `current`). Use `spielraum.change_room_design` with its floor and room IDs, the building revision and a fresh operation ID. Create with `start: empty` for an unfurnished room or `start: copy` for a furnished snapshot. Switch to the requested version before editing it. The entire apartment displays one active design per room.
 
+Use `rename` with the version ID and new name. Use `remove` for a requested permanent deletion of an alternative. Deleting the active version restores the original setup, and workspace Undo cannot recover the deleted version.
+
 Use `reuse` with a saved version ID and item ID to bring back one piece at its recorded placement. Place saved shop finds through the personal Library and model a bespoke piece through the existing custom-furniture workflow. Furniture, room paint and room flooring belong to the open design. Structural edits and floor-wide defaults affect the shared home. Each room supports ten designs including Current setup.
 
 ## Furniture through chat and voice
