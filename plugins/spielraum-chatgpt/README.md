@@ -22,12 +22,6 @@ a separately running preview server. ChatGPT provides the model; the plugin runs
 planner tools locally. The source code is private; the bundled JavaScript remains
 inspectable.
 
-## Walk through your home
-
-In 3D, choose **Walk** and pick a room. Drag to look around. Move with WASD,
-the arrow keys or the on-screen controls. Press **Escape** or choose **Exit walk**
-to restore your previous view. Walking leaves your layout and undo history intact.
-
 ## Saved homes and updates
 
 Homes, their undo histories, and account preferences are stored in
@@ -61,7 +55,7 @@ a database migrated by a newer version. Undo history is not a backup.
 - Someone controlling the local executable can modify it to bypass the gate.
   The older `0.7.0-beta.1` release has no login gate.
 - Cloud backup, cross-device sync and a hosted ChatGPT web app are not included.
-- Outside Walk, R rotates selected editable furniture 45° clockwise, D duplicates it and X removes it. Other embedded keyboard defaults remain disabled; use Search, Undo/Redo and other visible controls. Custom shortcut compatibility still needs real-host validation.
+- R rotates selected editable furniture 45° clockwise, D duplicates it and X removes it. Other embedded keyboard defaults remain disabled; use Search, Undo/Redo and other visible controls. Custom shortcut compatibility still needs real-host validation.
 - The desktop app normally supplies Node automatically. If startup reports no runtime, update the desktop app and retry; diagnostics can use `CODEX_MCP_NODE_PATH` to select an existing Node.js 24+ runtime explicitly. Do not paste credentials into chat.
 - OS/host coverage is limited to the verification documented for each release;
   the package being JavaScript is not proof of Windows/Linux host compatibility.
