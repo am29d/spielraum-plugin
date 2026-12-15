@@ -1,4 +1,4 @@
-# Spielraum desktop beta
+# Spielraum desktop plugin
 
 Model and furnish a home through chat, then explore it in an interactive 2D/3D
 planner. Each signed-in account can save multiple homes on this computer.
@@ -6,7 +6,7 @@ planner. Each signed-in account can save multiple homes on this computer.
 ## Requirements and setup
 
 - A desktop host supporting local MCP plugins and MCP App UI. The text entrypoint finds Node.js 24+ with `node:sqlite`, preferring the host-provided runtime, then known Codex runtime locations, then PATH. Bun is not required to run the plugin.
-- An invited Spielraum Clerk beta account and connectivity for sign-in/revalidation.
+- A Spielraum account and an internet connection to sign in and renew access.
 - Secure credential storage: macOS Keychain or Windows DPAPI tied to the current Windows user. Windows uses the system-provided Windows PowerShell; no separate helper installation is required. There is no plaintext fallback.
 
 Follow the [marketplace installation instructions](../../README.md), install
@@ -15,12 +15,18 @@ Follow the [marketplace installation instructions](../../README.md), install
 > Open Spielraum and help me create my home.
 
 The first launch asks you to sign in. Choose **Sign in**, then **Continue in browser**
-and approve the code shown in Spielraum. Use your invited account; accept its
-invitation first if needed. A new signed-in account opens an empty workspace.
+and approve the code shown in Spielraum. Use your existing account to reopen your saved homes.
+A new signed-in account opens an empty workspace.
 No example home or developer data is included. You do not need a source checkout, `node_modules`, an OpenAI API key or
 a separately running preview server. ChatGPT provides the model; the plugin runs
 planner tools locally. The source code is private; the bundled JavaScript remains
 inspectable.
+
+## Walk through your home
+
+In 3D, choose **Walk** and pick a room. Drag to look around. Move with WASD,
+the arrow keys or the on-screen controls. Press **Escape** or choose **Exit walk**
+to restore your previous view. Walking leaves your layout and undo history intact.
 
 ## Saved homes and updates
 
@@ -46,7 +52,7 @@ directory for a manual backup. Preserve the whole directory, including any SQLit
 WAL files. Keep a backup before upgrading; older versions may not be able to open
 a database migrated by a newer version. Undo history is not a backup.
 
-## Current beta boundaries
+## Current limitations
 
 - Clerk currently targets the Spielraum **development** instance. Revalidation
   happens after at most ten minutes of active use or sooner at token expiry.
@@ -55,7 +61,7 @@ a database migrated by a newer version. Undo history is not a backup.
 - Someone controlling the local executable can modify it to bypass the gate.
   The older `0.7.0-beta.1` release has no login gate.
 - Cloud backup, cross-device sync and a hosted ChatGPT web app are not included.
-- R rotates selected editable furniture 45° clockwise, D duplicates it and X removes it. Other embedded keyboard defaults remain disabled; use Search, Undo/Redo and other visible controls. Custom shortcut compatibility still needs real-host validation.
+- Outside Walk, R rotates selected editable furniture 45° clockwise, D duplicates it and X removes it. Other embedded keyboard defaults remain disabled; use Search, Undo/Redo and other visible controls. Custom shortcut compatibility still needs real-host validation.
 - The desktop app normally supplies Node automatically. If startup reports no runtime, update the desktop app and retry; diagnostics can use `CODEX_MCP_NODE_PATH` to select an existing Node.js 24+ runtime explicitly. Do not paste credentials into chat.
 - OS/host coverage is limited to the verification documented for each release;
   the package being JavaScript is not proof of Windows/Linux host compatibility.

@@ -422,7 +422,7 @@ A root descriptor has `threeJsonId` and `objType`. Groups use `subScene`, not
 Use local meters, X width, Y up, Z depth, and radians for descriptor rotations.
 The item's floor position/rotation remain separate; item rotation uses degrees.
 
-General geometry: box, roundedBox, cylinder, sphere, cone, plane, torus, bufferMesh,
+General geometry includes box, roundedBox, softPad, sectionLoft, cylinder, sphere, cone, plane, torus, bufferMesh,
 editableMesh with topology/Catmull-Clark modifiers, sweepMesh and latheMesh.
 Groups nest these; `holes` subtracts cutter descriptors. Curved stems use a
 profile/path; hollow shades use lathe profiles with inside and outside points.
@@ -448,6 +448,14 @@ Example part for a flat upholstered pad with a soft edge. Adapt the radius, prop
   "material": { "type": "standard", "color": "#a3947c", "roughness": 0.87 }
 }
 ```
+
+For a domed pad use `softPad` with `geometry: {width:0.6,height:0.14,depth:0.5,edgeRadius:0.04,crown:0.03,frontRoll:0.06}`. The crown rises on local +Y and the roll faces +Z, all inside the outer size. Rotate to orient a back pad. For a changing rectangular cross-section use `sectionLoft` with `geometry: {axis:"y",sections:[[0,-0.02,0.02,-0.02,0.02],[0.45,-0.03,0.03,-0.03,0.03]],cornerCut:0.004}`. Each row gives the increasing axis coordinate and min/max of the remaining axes in X,Y,Z order.
+
+A `preview_furniture_model` call can include `copies:[{partId:"left",ids:["right"],mirror:"x"}]` or `copies:[{partId:"slat",ids:["s2","s3"],step:{z:0.05}}]`. Copies are independent mesh siblings. Use `sectionPartId` for the center section. For a gap between named meshes, probe the positive axis with `gaps:[{from:"left",to:"right",axis:"x",through:{x:0,y:0.2,z:0}}]` in placed meters from the base center. A clear sample only establishes that one line. Read `budget` before adding more geometry.
+
+For a board with visible grain, try `finishes:[{partIds:["rail","matching-rail"],surface:"wood",color:"#b78551",grainAxis:"x"}]` in the preview. Use one finish per single-material mesh after edits and copies. Wood defaults to the longest local axis. Use `linen` for woven upholstery. Both use a packaged scan tinted to the requested midtone. Use `leather`, `metal` or `paint` for a smooth approximation and omit grainAxis. A replacement clears previous maps. Compare the preview against the photo and inspect `materialPreview.baseColorFallback`. Keep distinctive smooth surfaces smooth.
+
+For revisions give the latest returned `draft` instead of the model, plus `edits:[{partId:"seat",operations:[{op:"replace",path:"/geometry/crown",value:0.02}]}]`. Use the new revision. For library review pass `draft` directly to `prepare_library_item`. For an add or photo draft, pass top-level `previews:[{itemId,draft}]` on `apply_furniture_changes` or `prepare_furniture_import` and omit the item's model. Keep the same dimensions and evidence. Handles live for 30 minutes in the current process and retain the latest 16 drafts per workspace session. If missing, preview the full model again. Preserve the usual approval flow.
 
 Read get_furniture_model itemId before editing; partId reads one part.
 model-patch takes item id, partId and JSON Patch operations relative to that part,

@@ -1,9 +1,8 @@
 # Spielraum desktop plugin
 
 Spielraum lets you model and furnish your home through chat and explore it in
-an interactive 2D and 3D planner. This repository distributes the installable
-desktop beta. You need a local Codex session in a supported desktop app and an
-invited Spielraum account.
+an interactive 2D and 3D planner. You need a local Codex session in a supported
+desktop app and a Spielraum account.
 
 ## Quick install on macOS or Windows
 
@@ -22,8 +21,8 @@ failed.
 ```
 
 After Codex confirms installation, start a new local chat and ask **“Open
-Spielraum.”** Choose **Sign in** and continue in your browser with your invited
-account. If you used Spielraum before, sign in with the same account to open
+Spielraum.”** Choose **Sign in** and continue in your browser with your
+Spielraum account. If you used Spielraum before, sign in with the same account to open
 your saved home on this computer.
 
 To update later, paste the same prompt again, then restart the desktop app and
