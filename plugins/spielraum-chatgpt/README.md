@@ -49,7 +49,7 @@ a database migrated by a newer version. Undo history is not a backup.
 ## Current limitations
 
 - Clerk currently targets the Spielraum **development** instance. Revalidation
-  happens after at most ten minutes of active use or sooner at token expiry.
+  happens after at most 60 minutes of active use or sooner at token expiry.
   Edits do not contact Clerk each time. Outages block access once revalidation is
   due and preserve saved homes. Live revocation timing still needs verification.
 - Someone controlling the local executable can modify it to bypass the gate.

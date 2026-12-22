@@ -9,6 +9,17 @@ case "${CODEX_CLI_PATH:-}" in
 esac
 cache_root=${XDG_CACHE_HOME:-${HOME:+$HOME/.cache}}
 
+# Probe only the runtime. Never restart a plugin that has already run.
+try_node() {
+  [ -f "$candidate" ] && [ -x "$candidate" ] || return 0
+  "$candidate" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 24 ? 0 : 42)' </dev/null || {
+    code=$?
+    [ "$code" = 42 ] && return 0
+    exit "$code"
+  }
+  exec "$candidate" "$server_path" "$@"
+}
+
 for candidate in \
   "${CODEX_MCP_NODE_PATH:-}" \
   "${CODEX_BROWSER_USE_NODE_PATH:-}" \
@@ -16,14 +27,17 @@ for candidate in \
   "${codex_resources:+$codex_resources/cua_node/bin/node}" \
   "${cache_root:+$cache_root/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node}"
 do
-  if [ -n "$candidate" ] && [ -f "$candidate" ] && [ -x "$candidate" ]; then
-    exec "$candidate" "$server_path" "$@"
-  fi
+  try_node "$@"
 done
 
-if node_path=$(command -v node) && [ -n "$node_path" ]; then
-  exec "$node_path" "$server_path" "$@"
-fi
+remaining=${PATH:-}:
+while [ -n "$remaining" ]; do
+  directory=${remaining%%:*}
+  remaining=${remaining#*:}
+  [ -n "$directory" ] || continue
+  candidate=$directory/node
+  try_node "$@"
+done
 
 printf '%s\n' 'Spielraum could not find Node.js 24+. Update the desktop app or set CODEX_MCP_NODE_PATH to an executable Node runtime.' >&2
 exit 127

@@ -17,12 +17,15 @@ Each verified account has a separate local profile; never claim an old anonymous
 home for the first person who logs in or import it without an explicit ownership
 choice and backup.
 
-Read `spielraum.get_workspace` before creating or editing. A saved home survives
+Start with `spielraum.read_home` for current IDs, revision, room counts and history.
+For a furniture question or move, go straight to a filtered read_home. Use its
+buildingId and revision for edits. Fetch full get_workspace only when the complete
+building, storage or detailed structural state is needed. A saved home survives
 restarts and is shared by the sidebar and conversation. When first showing a
 home, call `spielraum.panel` once after creation, only if no planner is already
 open. Reuse that pane on follow-up turns. Never reopen it after `set_floor` or
 repeat `panel` just to refresh: open views receive workspace updates.
-Keep the conversation visible; fullscreen is an explicit user choice. The result
+Keep the conversation visible; fullscreen is an explicit user choice. The full get_workspace result
 contains `building` (or null), its ID/revision and the complete plan for every floor.
 It also contains `history`: persistent workspaceId/revision, undo/redo counts and
 next-action labels, including while the home is empty.
@@ -80,12 +83,25 @@ Use `reuse` with a saved version ID and item ID to bring back one piece at its r
 
 ## Furniture through chat and voice
 
-Use get_furniture to inspect items and dimensions. Resolve “it”, “the cabinet
+Use `read_home` for furniture. For width use `{view:"sizes",itemId}`, for a list
+use `{view:"names",roomId}`, and for moves use `{view:"items",query}` to read
+measurements, evidence, position and locks. Units are meters and degrees.
+Missing lock flags on positions mean unlocked. An omitted baseY means zero.
+Pass next as cursor with the same filters until exhausted. On expiry restart
+the lookup. Get a specific part via get_furniture_model only when needed.
+Use get_furniture for show:true, imports or full fit diagnostics. Read back saved dimensions and placement with read_home after edits as needed.
+Resolve “it”, “the cabinet
 below the TV” or “the other chair” using conversation, selected itemId, names,
 floor, room and positions. Query is a literal substring filter; inspect the room
 inventory for relational descriptions. Clarify multiple matches. Users need not
 click anything: show true can focus an item/room/floor; mode plan/model selects
 2D/3D without a canvas action.
+
+Always set `reply:"receipt"` in chat for apply_furniture_changes, undo and redo.
+Read changes for affected IDs, changed locks and relevant issues. Pass next
+as cursor alone to read_home for more. A replay confirms operationRevision,
+which may precede the current revision. Re-read affected items if necessary.
+Use fresh reads after conflicts. Keep the same operationId on retries.
 
 apply_furniture_changes accepts atomic add, update, model-patch, duplicate and remove batches.
 For a clear request to edit or replace existing furniture, apply the change in the same turn. For an artwork swap, use get_furniture_model to identify the image-panel partId, then call replace_artwork with an artwork operation for the existing item id and the user’s attached PNG or JPEG in the image file parameter. Include any required room unlock in that batch. The existing frame and placement stay the same.
@@ -183,7 +199,7 @@ Estimated dimensions limit
 real-world conclusions. If no feasible arrangement is found, explain the tradeoff
 and offer smaller or fewer items; do not change structural geometry to make it fit.
 
-Choose floorId/roomId from get_workspace; null is valid only for a floor without
+Choose floorId/roomId from read_home; null is valid only for a floor without
 named rooms. Omit x/z together for automatic placement. A room/floor update
 without coordinates proposes a new placement. Resize anchor west/east/north/south
 preserves that world-space edge. Locked items require a separate unlock update.
@@ -201,7 +217,7 @@ availability/transcription and image interpretation require separate real tests.
 
 Use `spielraum.undo` / `spielraum.redo` for the latest/next shared workspace edit.
 For the latest furniture batch that also changed a room lock, use `spielraum.undo` to restore the furniture and locks together.
-Read history first and describe its action label when another view/chat may have
+Read history with read_home first and describe its action label when another view/chat may have
 edited. Pass history.workspaceId and history.revision as expectedRevision, plus a
 new operationId reused exactly on retries. The last 50 logical edits include
 structure, furniture, detailed models, locks and photo drafts and survive restart.
@@ -437,6 +453,8 @@ gives restrained cloth relief. Set textureRepeat and UV projection for scale.
 No external URLs, lights, events, shaders or downloaded models are accepted.
 get_furniture_model returns all permitted material paths.
 
+For room images, check the selected item with `get_furniture_model` and `view:"finishes"` for both detailed and catalog furniture. Preserve each reported finish, including grain direction, texture scale, weave, artwork and intentional tints. A mapped color multiplies its texture. Reported finishes already include itemTint. When rendering the raw model, multiply mapped surfaces by their part tint and apply itemTint once to all surfaces except replaced artwork. A near-white tint on oak still shows oak grain. A plain color or the label wood alone cannot establish the finish. Use a fully loaded Planner view or a reference prepared from its textured meshes. Check the image against the finish descriptions before generation. If a texture, UV or image is missing or the reference disagrees, identify the uncertain part and resolve it before generating. For a moulding-only change, keep all furniture and finishes unchanged.
+
 Example part for a flat upholstered pad with a soft edge. Adapt the radius, proportions and finish to the reference. Supply its frame and supports as separate named parts when visible.
 
 ```json
@@ -457,7 +475,7 @@ For a board with visible grain, try `finishes:[{partIds:["rail","matching-rail"]
 
 For revisions give the latest returned `draft` instead of the model, plus `edits:[{partId:"seat",operations:[{op:"replace",path:"/geometry/crown",value:0.02}]}]`. Use the new revision. For library review pass `draft` directly to `prepare_library_item`. For an add or photo draft, pass top-level `previews:[{itemId,draft}]` on `apply_furniture_changes` or `prepare_furniture_import` and omit the item's model. Keep the same dimensions and evidence. Handles live for 30 minutes in the current process and retain the latest 16 drafts per workspace session. If missing, preview the full model again. Preserve the usual approval flow.
 
-Read get_furniture_model itemId before editing; partId reads one part.
+Use get_furniture_model with view:"parts" for the part directory. Omit view and pass partId to read just that part before editing.
 model-patch takes item id, partId and JSON Patch operations relative to that part,
 e.g. `[{op:"replace",path:"/geometry/width",value:1.4}]`. Use add for absent fields.
 Preserve IDs and unrelated parts. Changed bounds update overall size with the
