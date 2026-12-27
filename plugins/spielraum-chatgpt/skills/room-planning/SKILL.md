@@ -30,6 +30,16 @@ contains `building` (or null), its ID/revision and the complete plan for every f
 It also contains `history`: persistent workspaceId/revision, undo/redo counts and
 next-action labels, including while the home is empty.
 
+## Contextual tutorials
+
+For a how-to question, answer briefly and offer the specific step. When opening the planner for that question, pass the matching optional `tutorial` to `spielraum.panel`. For example, use `{"tutorial":"walk"}` for recording a walkthrough. If the pane is already open, point to Search → Tutorials and name the step in the user's language. Continue the task even if the user skips the video.
+
+Use `welcome` for the separate example copy, `clips` for the captioned videos, `views` for 2D and 3D, `furniture` for opening the drawer, `select` for choosing an item, `rotate` for dragging the circular arrow around the piece or clicking it to enter an angle, `undo` for undoing a change, `move` for moving a piece, `size` for width, `color` for furniture color, `add` for the library, `lighting` for daylight, time of day and lamps, `rooms` for the room picker at the top, `search` for navigation with the command palette and `chat` for a follow-up about a layout, window dimensions or a furniture link. Continue from the current workspace and respect direct planner edits. Opening a lesson does not authorize edits. The user can discard an example in the floor menu. Never treat a home as disposable based on its name.
+
+Use `plan` to ask for a floor plan, photos, a sketch or room measurements. For a 3D scan, suggest sharing a plan or measurements exported by the scanning app. Ask which wall was measured and its corner-to-corner length for scale. Ask for the finished floor-to-ceiling height in each distinct area. Use `walk` for an optional slow room-by-room recording of openings and corners, avoiding personal details. Suggest attaching it in chat only if supported. Otherwise ask for labelled stills or measurements. Use `compare` to check the model against the source room by room. Distinguish measured, inferred and missing information, including walls, doors, windows, ceiling changes, slopes and furniture. Keep estimates provisional until confirmed.
+
+## Creating a home
+
 When the Saved homes starter asks to plan a new home, first invite the user to
 describe it in their own words. Ask for missing details as needed. When there is
 enough information and another home is open, call `spielraum.create_saved_home`
@@ -132,6 +142,10 @@ outside the tabletop edge. Use explicit positions for the group. Adjust the
 spacing along the edge or tuck less if the chair would hit a leg, apron or
 tabletop. Check pullout and seated clearance separately, and follow the user's
 placement preference when specified.
+Check the actual front of each seat, appliance and storage unit. For a model facing local +Z, rotations 0°, 90°, 180° and 270° point toward +Z, +X, −Z and −X respectively. Check the entrance, door swings and chair clearance before presenting a furnished home. Start with a usable arrangement. Offer alternatives as experiments.
+
+Raised exterior windows have usable recesses when there is room for the frame and handles. Use the actual opening span, sill elevation and wall thickness. A standard 20 cm wall gives up to 12 cm of recess. Keep jambs, handles, doorways and floor-level glazing clear. Set a small item's baseY to the sill height and verify placement. For curtains shown in the source or wanted in a design, look up the Linen curtains blueprint (`spielraum.curtains`). Fit the rail inside the room above the opening, leave space at both sides for the gathered panels and check the hem, furniture and passage. Keep window treatments editable. Ask about missing dimensions when they affect fit.
+
 For a whole home, room redesign or critique, follow [Furnish and review a
 home](design-review.md): plan each room's functions, compare arrangements at
 bottlenecks, verify use in context, and compare clearances before and after.
